@@ -3,7 +3,8 @@ import { NextResponse, type NextRequest } from "next/server";
 
 // Pages and files anyone can open without signing in. Icons, the share image and
 // robots.txt must be public so browsers, link previews and search engines can read them.
-const PUBLIC_PATHS = ["/login", "/auth", "/invite", "/privacy", "/icon", "/apple-icon", "/opengraph-image", "/robots.txt"];
+// /api/keep-alive is the daily ping from Vercel that stops Supabase pausing the project.
+const PUBLIC_PATHS = ["/login", "/auth", "/invite", "/privacy", "/api/keep-alive", "/icon", "/apple-icon", "/opengraph-image", "/robots.txt"];
 
 // Runs before every page request. It keeps the Supabase session fresh and
 // sends signed-out visitors to /login. (Pages still check the user themselves;
